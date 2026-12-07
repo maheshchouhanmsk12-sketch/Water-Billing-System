@@ -14,7 +14,7 @@ if ($port <= 0) {
 $username = $_POST['db_username'] ?? $cfg['username'];
 $password = (isset($_POST['db_password']) && $_POST['db_password'] !== '')
     ? (string) $_POST['db_password']
-    : (getenv('DB_PASSWORD') ?: '');
+    : $db->getResolvedPassword();
 $database = trim((string) ($_POST['db_name'] ?? $cfg['database']));
 if ($database === '') {
     $database = 'water_billing_db';

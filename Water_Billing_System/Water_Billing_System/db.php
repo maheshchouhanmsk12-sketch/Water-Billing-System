@@ -57,6 +57,9 @@ if (!class_exists('DBConnection')) {
             if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
                 return (string) $_ENV[$key];
             }
+            if (isset($_SERVER[$key]) && $_SERVER[$key] !== '') {
+                return (string) $_SERVER[$key];
+            }
             if (defined($key)) {
                 $c = constant($key);
                 if ($c !== null && $c !== '') {
@@ -173,6 +176,11 @@ if (!class_exists('DBConnection')) {
         public function getBaseUrl(): string
         {
             return $this->baseUrl;
+        }
+
+        public function getResolvedPassword(): string
+        {
+            return (string) $this->password;
         }
     }
 }
