@@ -1,0 +1,12 @@
+{
+  "name": "water-billing-aiven-db-setup",
+  "version": "1.0.0",
+  "description": "Node.js helper script to create an isolated Aiven MySQL database and import Water Billing System schema",
+  "private": true,
+  "scripts": {
+    "create-db": "node create_aiven_db.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  }
+}

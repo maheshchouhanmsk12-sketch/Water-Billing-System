@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: water-billing-system
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health.php
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: DB_SERVER
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: "water_billing_db"
+      - key: DB_SSL
+        value: "true"
+      - key: BASE_URL
+        sync: false

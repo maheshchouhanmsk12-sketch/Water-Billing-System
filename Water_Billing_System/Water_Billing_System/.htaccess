@@ -1,0 +1,30 @@
+DirectoryIndex index.php index.html
+Options -Indexes
+
+# Protect backup files and raw SQL dumps from direct web access
+<FilesMatch "\.(original|sql|log|bak)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Strip internal Render port :10000 if leaked into Host redirects
+    RewriteCond %{HTTP_HOST} ^(.+):10000$ [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+    # Smart trailing-slash handling behind reverse proxy without internal port
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_URI} !/$
+    RewriteCond %{HTTP:X-Forwarded-Proto} =https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_URI} !/$
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
